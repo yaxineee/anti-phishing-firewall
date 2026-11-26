@@ -1,0 +1,272 @@
+{
+  "n_train": 34672,
+  "n_val": 7430,
+  "n_test": 7426,
+  "model": "bernoulli",
+  "alpha": 0.1,
+  "roc_auc": 0.9966891936679453,
+  "vocabulary_size": 7613,
+  "validation_search": {
+    "multinomial@0.1": 0.996,
+    "multinomial@0.3": 0.9959,
+    "multinomial@1.0": 0.9955,
+    "multinomial@3.0": 0.9947,
+    "bernoulli@0.1": 0.9964,
+    "bernoulli@0.3": 0.9962,
+    "bernoulli@1.0": 0.9957,
+    "bernoulli@3.0": 0.9947,
+    "complement@0.1": 0.996,
+    "complement@0.3": 0.9959,
+    "complement@1.0": 0.9955,
+    "complement@3.0": 0.9947
+  },
+  "report": {
+    "0": {
+      "precision": 0.9736015084852294,
+      "recall": 0.9654097849797445,
+      "f1-score": 0.9694883429823189,
+      "support": 3209.0
+    },
+    "1": {
+      "precision": 0.9738454288407163,
+      "recall": 0.9800806260374674,
+      "f1-score": 0.9769530788322893,
+      "support": 4217.0
+    },
+    "accuracy": 0.9737409103151091,
+    "macro avg": {
+      "precision": 0.9737234686629729,
+      "recall": 0.9727452055086059,
+      "f1-score": 0.9732207109073041,
+      "support": 7426.0
+    },
+    "weighted avg": {
+      "precision": 0.9737400234514412,
+      "recall": 0.9737409103151091,
+      "f1-score": 0.973727339895775,
+      "support": 7426.0
+    }
+  },
+  "confusion_matrix@0.5": [
+    [
+      3098,
+      111
+    ],
+    [
+      84,
+      4133
+    ]
+  ],
+  "accuracy_per_corpus": {
+    "CEAS_08": 0.9804,
+    "Nazario": 0.9191,
+    "Nigerian_Fraud": 0.9955,
+    "SpamAssasin": 0.9323
+  },
+  "top_tokens": {
+    "phishing": [
+      [
+        "subj:replica",
+        9.209
+      ],
+      [
+        "subj:watches",
+        8.996
+      ],
+      [
+        "tz=-1",
+        8.491
+      ],
+      [
+        "subj:rolex",
+        8.256
+      ],
+      [
+        "subj:classics",
+        7.798
+      ],
+      [
+        "subj:enlargement",
+        7.563
+      ],
+      [
+        "subj:enlarge",
+        7.559
+      ],
+      [
+        "date_missing",
+        7.118
+      ],
+      [
+        "subj:jose",
+        7.054
+      ],
+      [
+        "subj:guaranteed",
+        6.905
+      ],
+      [
+        "subj:pleasure",
+        6.818
+      ],
+      [
+        "subj:she",
+        6.784
+      ],
+      [
+        "subj:proven",
+        6.775
+      ],
+      [
+        "subj:confidential",
+        6.74
+      ],
+      [
+        "subj:girls",
+        6.703
+      ],
+      [
+        "subj:intimate",
+        6.684
+      ],
+      [
+        "subj:vacheron",
+        6.665
+      ],
+      [
+        "subj:bed",
+        6.635
+      ],
+      [
+        "subj:visit",
+        6.625
+      ],
+      [
+        "tz=-19",
+        6.563
+      ],
+      [
+        "subj:atches",
+        6.508
+      ],
+      [
+        "subj:patek",
+        6.508
+      ],
+      [
+        "subj:philippe",
+        6.508
+      ],
+      [
+        "tz=-16",
+        6.413
+      ],
+      [
+        "subj:lover",
+        6.374
+      ]
+    ],
+    "legit": [
+      [
+        "subj:opensuse",
+        -9.904
+      ],
+      [
+        "subj:uai",
+        -9.511
+      ],
+      [
+        "subj:perl",
+        -8.744
+      ],
+      [
+        "subj:cfp",
+        -8.218
+      ],
+      [
+        "subj:spambayes",
+        -8.121
+      ],
+      [
+        "subj:rant",
+        -7.875
+      ],
+      [
+        "subj:workshop",
+        -7.735
+      ],
+      [
+        "subj:pep",
+        -7.633
+      ],
+      [
+        "subj:buildbot",
+        -7.626
+      ],
+      [
+        "subj:razor",
+        -7.613
+      ],
+      [
+        "subj:vol",
+        -7.567
+      ],
+      [
+        "subj:papers",
+        -7.56
+      ],
+      [
+        "subj:consume",
+        -7.459
+      ],
+      [
+        "subj:postfix",
+        -7.436
+      ],
+      [
+        "subj:trunk",
+        -7.421
+      ],
+      [
+        "subj:svn",
+        -7.397
+      ],
+      [
+        "subj:devel",
+        -7.397
+      ],
+      [
+        "subj:unicode",
+        -7.372
+      ],
+      [
+        "subj:module",
+        -7.339
+      ],
+      [
+        "subj:kde",
+        -7.295
+      ],
+      [
+        "subj:pownceapi",
+        -7.286
+      ],
+      [
+        "subj:released",
+        -7.202
+      ],
+      [
+        "subj:string",
+        -7.141
+      ],
+      [
+        "subj:wednesday",
+        -7.131
+      ],
+      [
+        "subj:text",
+        -7.077
+      ]
+    ]
+  }
+}

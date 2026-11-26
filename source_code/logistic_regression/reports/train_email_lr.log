@@ -1,0 +1,22 @@
+82485 unique emails, phishing=42891 legit=39594
+Fitting email logistic regression ...
+Thresholds: QUARANTINE >= 0.772, REVIEW >= 0.252
+              precision    recall  f1-score   support
+
+       legit     0.9931    0.9880    0.9905      5938
+    phishing     0.9890    0.9936    0.9913      6435
+
+    accuracy                         0.9909     12373
+   macro avg     0.9910    0.9908    0.9909     12373
+weighted avg     0.9910    0.9909    0.9909     12373
+
+ROC-AUC=0.9995  PR-AUC=0.9995
+
+Quarantine policy on test set:
+ col_0     DELIVER  QUARANTINE  REVIEW
+label                                
+legit        5786          24     128
+phishing       14        6307     114
+
+Accuracy per corpus: {'CEAS_08': 0.9946, 'Enron': 0.9884, 'Ling': 0.979, 'Nazario': 0.9745, 'Nigerian_Fraud': 1.0, 'SpamAssasin': 0.9851}
+Saved /home/moy/Desktop/dm project/logistic_regression/models/email_lr.joblib

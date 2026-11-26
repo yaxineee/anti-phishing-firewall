@@ -1,0 +1,13 @@
+From: GitHub <notifications@github.com>
+To: moy@example.com
+Date: Wed, 18 Nov 2026 14:05:31 +0100
+Subject: Re: [dm-project/firewall] Fix tokenizer truncation (PR #12)
+Content-Type: text/plain; charset=utf-8
+
+@moy approved these changes.
+
+Looks good to me. The truncation to 192 tokens makes the CPU inference much faster and the
+validation numbers did not move. Merging after the CI finishes.
+
+View it on GitHub: https://github.com/dm-project/firewall/pull/12
+You are receiving this because you were mentioned.

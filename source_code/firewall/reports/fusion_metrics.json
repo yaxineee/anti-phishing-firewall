@@ -1,0 +1,131 @@
+{
+  "n_val": 12373,
+  "n_test": 12373,
+  "n_test_with_headers": 7426,
+  "weights": {
+    "full": {
+      "lr_score": 1.226,
+      "nb_score": 0.153,
+      "transformer_score": 0.1571,
+      "bias": -0.5173
+    },
+    "no_headers": {
+      "lr_score": 1.3366,
+      "transformer_score": 0.2677,
+      "bias": -0.2266
+    }
+  },
+  "thresholds": {
+    "full": {
+      "quarantine": 0.706030557910331,
+      "review": 0.20654110133583994
+    },
+    "no_headers": {
+      "quarantine": 0.8927339931474589,
+      "review": 0.1671779892444563
+    }
+  },
+  "comparison": {
+    "all_test": {
+      "logistic_regression": {
+        "accuracy": 0.9909,
+        "precision": 0.989,
+        "recall": 0.9936,
+        "f1": 0.9913,
+        "roc_auc": 0.99947,
+        "false_positives": 71,
+        "false_negatives": 41
+      },
+      "transformer": {
+        "accuracy": 0.9822,
+        "precision": 0.9834,
+        "recall": 0.9824,
+        "f1": 0.9829,
+        "roc_auc": 0.99876,
+        "false_positives": 107,
+        "false_negatives": 113
+      },
+      "fusion": {
+        "accuracy": 0.9921,
+        "precision": 0.9919,
+        "recall": 0.9929,
+        "f1": 0.9924,
+        "roc_auc": 0.99967,
+        "false_positives": 52,
+        "false_negatives": 46
+      }
+    },
+    "test_with_headers": {
+      "naive_bayes": {
+        "accuracy": 0.9737,
+        "precision": 0.9738,
+        "recall": 0.9801,
+        "f1": 0.977,
+        "roc_auc": 0.99669,
+        "false_positives": 111,
+        "false_negatives": 84
+      },
+      "logistic_regression": {
+        "accuracy": 0.9931,
+        "precision": 0.9917,
+        "recall": 0.9962,
+        "f1": 0.994,
+        "roc_auc": 0.99967,
+        "false_positives": 35,
+        "false_negatives": 16
+      },
+      "transformer": {
+        "accuracy": 0.9879,
+        "precision": 0.9856,
+        "recall": 0.9931,
+        "f1": 0.9894,
+        "roc_auc": 0.99936,
+        "false_positives": 61,
+        "false_negatives": 29
+      },
+      "fusion": {
+        "accuracy": 0.9945,
+        "precision": 0.9941,
+        "recall": 0.9962,
+        "f1": 0.9951,
+        "roc_auc": 0.99981,
+        "false_positives": 25,
+        "false_negatives": 16
+      }
+    }
+  },
+  "policy": {
+    "fusion": {
+      "legit": {
+        "DELIVER": 5853,
+        "REVIEW": 60,
+        "QUARANTINE": 25
+      },
+      "phishing": {
+        "DELIVER": 22,
+        "REVIEW": 76,
+        "QUARANTINE": 6337
+      }
+    },
+    "logistic_regression_alone": {
+      "legit": {
+        "DELIVER": 5786,
+        "REVIEW": 128,
+        "QUARANTINE": 24
+      },
+      "phishing": {
+        "DELIVER": 14,
+        "REVIEW": 114,
+        "QUARANTINE": 6307
+      }
+    }
+  },
+  "fusion_accuracy_per_corpus": {
+    "CEAS_08": 0.9959,
+    "Enron": 0.989,
+    "Ling": 0.9814,
+    "Nazario": 0.9745,
+    "Nigerian_Fraud": 0.998,
+    "SpamAssasin": 0.9885
+  }
+}

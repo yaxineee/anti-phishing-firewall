@@ -1,0 +1,6 @@
+{
+  "quarantine": 0.7717408685413382,
+  "review": 0.2519691761720056,
+  "quarantine_precision_target": 0.998,
+  "review_recall_target": 0.997
+}

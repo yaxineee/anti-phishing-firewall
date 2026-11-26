@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anti-phishing firewall</title>
+<style>
+  :root {
+    --bg: #f5f4f0; --panel: #ffffff; --ink: #1c1d1f; --muted: #6b6d72; --line: #e3e1db;
+    --deliver: #1f7a4d; --deliver-bg: #e4f3ea;
+    --review: #9a6200; --review-bg: #fcf0d8;
+    --quarantine: #b3261e; --quarantine-bg: #fbe5e3;
+    --accent: #2f4cdd; --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121315; --panel: #1b1c1f; --ink: #ececea; --muted: #9a9ca1; --line: #2c2d31;
+      --deliver: #5fd39a; --deliver-bg: #173226; --review: #f2b84b; --review-bg: #352812;
+      --quarantine: #ff7b72; --quarantine-bg: #3a1a18; --accent: #8ea2ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 20px 28px; border-bottom: 1px solid var(--line); display: flex;
+           align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); font-size: 13px; }
+  main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px;
+         padding: 20px 28px 40px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; padding: 16px; } }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; min-width: 0; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+       margin: 0 0 12px; font-weight: 600; }
+  textarea { width: 100%; min-height: 220px; resize: vertical; font: 12.5px/1.45 var(--mono);
+             background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+             border-radius: 8px; padding: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  button { font: inherit; font-size: 13px; border-radius: 7px; border: 1px solid var(--line);
+           background: var(--panel); color: var(--ink); padding: 6px 11px; cursor: pointer; }
+  button:hover { border-color: var(--muted); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--panel); padding: 8px 16px; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: wait; }
+  .chip { font-size: 12px; padding: 4px 9px; }
+  .verdict { margin-top: 16px; display: none; }
+  .badge { display: inline-block; font-weight: 700; font-size: 13px; letter-spacing: .05em;
+           padding: 5px 12px; border-radius: 6px; }
+  .DELIVER { color: var(--deliver); background: var(--deliver-bg); }
+  .REVIEW { color: var(--review); background: var(--review-bg); }
+  .QUARANTINE { color: var(--quarantine); background: var(--quarantine-bg); }
+  .headline { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .big { font: 600 28px/1 var(--mono); font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .gauge { position: relative; height: 10px; border-radius: 5px; margin: 14px 0 4px;
+           background: linear-gradient(90deg, var(--deliver-bg), var(--review-bg), var(--quarantine-bg)); }
+  .gauge .mark { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--muted); }
+  .gauge .dot { position: absolute; top: -5px; width: 20px; height: 20px; border-radius: 50%;
+                margin-left: -10px; background: var(--ink); border: 3px solid var(--panel);
+                transition: left .5s cubic-bezier(.2,.8,.2,1); }
+  .models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  @media (max-width: 600px) { .models { grid-template-columns: 1fr; } }
+  .model { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+  .model .name { font-size: 12px; color: var(--muted); }
+  .model .val { font: 600 20px var(--mono); font-variant-numeric: tabular-nums; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--ink); }
+  .reasons { margin-top: 16px; display: grid; gap: 12px; }
+  .reasons h3 { font-size: 13px; margin: 0 0 4px; }
+  .reasons ul { margin: 0; padding-left: 18px; font-size: 13px; }
+  .reasons code { font: 12px var(--mono); }
+  .counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .count { border-radius: 8px; padding: 10px 12px; }
+  .count b { display: block; font: 600 24px var(--mono); }
+  .count span { font-size: 12px; }
+  .feed { list-style: none; margin: 0; padding: 0; max-height: 560px; overflow: auto; }
+  .feed li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 10px; align-items: center;
+             padding: 9px 2px; border-top: 1px solid var(--line); font-size: 13px; }
+  .feed li .badge { font-size: 11px; padding: 3px 7px; text-align: center; }
+  .feed .subj { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .feed .from { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .feed .score { font: 12px var(--mono); color: var(--muted); text-align: right; }
+  .new { animation: flash 1.2s ease-out; }
+  @keyframes flash { from { background: var(--bg); } to { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { .new { animation: none; } .gauge .dot { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Multi-vector anti-phishing firewall</h1>
+  <p>Naive Bayes (headers) · DistilBERT (text) · Logistic regression (links + content) → fusion</p>
+</header>
+<main>
+  <section>
+    <h2>Analyse an email</h2>
+    <div class="row" id="samples"></div>
+    <textarea id="raw" spellcheck="false" placeholder="Paste a raw email (From/To/Date/Subject headers, then the body)…"></textarea>
+    <div class="row"><button class="primary" id="go">Analyse</button><span class="muted" id="status"></span></div>
+    <div class="verdict" id="verdict">
+      <div class="headline">
+        <span class="badge" id="v-action"></span>
+        <span class="big" id="v-score"></span>
+        <span class="muted" id="v-meta"></span>
+      </div>
+      <div class="gauge" id="gauge"><span class="mark" id="m-review"></span><span class="mark" id="m-quar"></span><span class="dot" id="dot"></span></div>
+      <div class="muted" id="v-thr"></div>
+      <div class="models" id="models"></div>
+      <div class="reasons" id="reasons"></div>
+    </div>
+  </section>
+  <section>
+    <h2>Real-time feed — mailbox/</h2>
+    <div class="counts">
+      <div class="count DELIVER"><b id="c-inbox">0</b><span>Inbox</span></div>
+      <div class="count REVIEW"><b id="c-review">0</b><span>Review</span></div>
+      <div class="count QUARANTINE"><b id="c-quarantine">0</b><span>Quarantine</span></div>
+    </div>
+    <div class="row"><button id="simulate">Simulate incoming sample emails</button>
+      <span class="muted">or copy .eml files into <code>mailbox/incoming/</code></span></div>
+    <ul class="feed" id="feed"></ul>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const LABELS = { DELIVER: "DELIVERED", REVIEW: "REVIEW", QUARANTINE: "QUARANTINE" };
+const MODEL_NAMES = { nb_score: "Naive Bayes · headers", transformer_score: "DistilBERT · text",
+                      lr_score: "Logistic regression" };
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function loadSamples() {
+  const names = await (await fetch("/api/samples")).json();
+  for (const n of names) {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = n.replace(/^\d+_/, "").replace(".eml", "").replaceAll("_", " ");
+    b.onclick = async () => { $("raw").value = await (await fetch("/api/samples/" + n)).text(); analyze(); };
+    $("samples").append(b);
+  }
+}
+
+async function analyze() {
+  const raw = $("raw").value;
+  if (!raw.trim()) return;
+  $("go").disabled = true; $("status").textContent = "Analysing…";
+  try {
+    const r = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" },
+                                            body: JSON.stringify({ raw }) });
+    render(await r.json());
+    $("status").textContent = "";
+  } catch (e) { $("status").textContent = "Error: " + e; }
+  $("go").disabled = false;
+}
+
+function render(v) {
+  $("verdict").style.display = "block";
+  const a = $("v-action"); a.className = "badge " + v.action; a.textContent = LABELS[v.action];
+  $("v-score").textContent = v.score.toFixed(3);
+  $("v-meta").textContent = `phishing probability · ${v.latency_ms.total.toFixed(0)} ms · fusion "${v.fusion.variant}"`;
+  const t = v.fusion.thresholds;
+  $("m-review").style.left = (t.review * 100) + "%";
+  $("m-quar").style.left = (t.quarantine * 100) + "%";
+  $("dot").style.left = (v.score * 100) + "%";
+  $("v-thr").textContent = `Thresholds: review ≥ ${t.review.toFixed(3)} · quarantine ≥ ${t.quarantine.toFixed(3)}`;
+  $("models").innerHTML = Object.entries(MODEL_NAMES).map(([k, name]) => {
+    const s = v.scores[k];
+    const c = v.fusion.contributions[k];
+    return `<div class="model"><div class="name">${name}</div>
+      <div class="val">${s === null ? "—" : s.toFixed(3)}</div>
+      <div class="bar"><i style="width:${s === null ? 0 : s * 100}%"></i></div>
+      <div class="muted">${c === undefined ? "no headers" : "weight in fusion " + (c > 0 ? "+" : "") + c.toFixed(2)}</div></div>`;
+  }).join("");
+  const R = v.reasons, dir = v.action === "DELIVER" ? "towards legitimate" : "towards phishing";
+  const list = (items, fmt) => items.length ? "<ul>" + items.map(fmt).join("") + "</ul>" : '<p class="muted">—</p>';
+  $("reasons").innerHTML =
+    `<div><h3>Logistic regression — features that pushed ${dir}</h3>${list(R.logistic_regression, ([f, c]) => `<li><code>${esc(f)}</code> ${c > 0 ? "+" : ""}${c}</li>`)}</div>` +
+    `<div><h3>Naive Bayes — header clues</h3>${list(R.naive_bayes, ([f, c]) => `<li><code>${esc(f)}</code> log-ratio ${c > 0 ? "+" : ""}${c}</li>`)}</div>` +
+    (v.action !== "DELIVER" ? `<div><h3>DistilBERT — sentences judged manipulative</h3>${list(R.transformer, ([s, p]) => `<li>"${esc(s)}" <span class="muted">${p}</span></li>`)}</div>` : "");
+}
+
+let seen = new Set();
+async function poll() {
+  try {
+    const d = await (await fetch("/api/feed")).json();
+    $("c-inbox").textContent = d.counts.inbox; $("c-review").textContent = d.counts.review;
+    $("c-quarantine").textContent = d.counts.quarantine;
+    $("feed").innerHTML = d.events.map((e) => {
+      const key = e.time + e.file, fresh = !seen.has(key); seen.add(key);
+      return `<li class="${fresh ? "new" : ""}"><span class="badge ${e.action}">${LABELS[e.action]}</span>
+        <div style="min-width:0"><div class="subj">${esc(e.subject)}</div><div class="from">${esc(e.from)}</div></div>
+        <span class="score">${e.score.toFixed(3)}<br>${e.latency_ms.total.toFixed(0)} ms</span></li>`;
+    }).join("");
+  } catch (e) {}
+  setTimeout(poll, 1200);
+}
+
+$("go").onclick = analyze;
+$("simulate").onclick = async () => { await fetch("/api/simulate", { method: "POST" }); };
+loadSamples(); poll();
+// ?sample=04_microsoft_password.eml opens the page with that email already analysed.
+const preset = new URLSearchParams(location.search).get("sample");
+if (preset) fetch("/api/samples/" + preset).then((r) => r.text()).then((t) => { $("raw").value = t; analyze(); });
+</script>
+</body>
+</html>

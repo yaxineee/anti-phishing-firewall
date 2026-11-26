@@ -1,0 +1,14 @@
+From: "PayPal Security" <service@paypa1-secure.tk>
+To: client@example.com
+Subject: URGENT: Your account has been suspended
+Date: Fri, 20 Nov 2026 04:22:10 +0300
+Content-Type: text/plain; charset=utf-8
+
+Dear customer,
+
+We detected unusual activity on your account. Your account has been suspended.
+To restore access you must verify your account within 24 hours or it will be terminated.
+
+Click here to confirm your password: http://192.168.4.21/paypal/webscr/login.php?cmd=verify
+
+PayPal Security Team
