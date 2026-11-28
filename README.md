@@ -1,3 +1,17 @@
+<div align="center">
+
+**Université M'Hamed Bougara de Boumerdès (UMBB)**<br>
+Faculté des Sciences · Département d'Informatique
+
+**Module: Data Mining** · Semester S7 · Academic year 2026/2027
+
+Melouka Otmane Yassine · Djemmal Salsabil · Miloudi Sarah<br>
+Supervised by: S. Boudaoud
+
+</div>
+
+---
+
 # Project 18 — Multi-vector anti-phishing firewall
 
 ```
@@ -6,7 +20,8 @@ final/
 │   ├── archive/                          Phishing Email Dataset (7 CSV files)
 │   └── Malicious and Benign Webpages/    URL dataset (train + test CSV)
 ├── source_code/   Documented Python code + trained models (see source_code/README.md)
-└── report/        Technical report: Technical_Report_Project18.pdf + its LaTeX source in latex/
+├── report/        Technical report: Technical_Report_Project18.pdf + its LaTeX source in latex/
+└── presentation/  10-minute defence deck (12 slides, speaker notes split between the three authors)
 ```
 
 ## Run the demo
