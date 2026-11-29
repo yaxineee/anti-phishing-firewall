@@ -61,8 +61,3 @@ uv venv .venv && uv pip install --python .venv/bin/python -r requirements.txt
 Every metric quoted in the report is written by the training scripts to each module's `reports/` folder
 (`*_metrics.json`), so it can be checked.
 
-## Rebuild the report
-
-The report is written in LaTeX (`report/latex/main.tex`, figures in `report/latex/figures/`).
-Compile it with `pdflatex main.tex` (run it twice for the table of contents), with `tectonic main.tex`,
-or upload the `latex/` folder to Overleaf. The authors' names go in `\reportauthors` near the top of `main.tex`.
